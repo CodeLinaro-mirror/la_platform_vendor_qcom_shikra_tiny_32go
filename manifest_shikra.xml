@@ -43,37 +43,36 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <version>1</version>
         <fqname>INxpNfc/default</fqname>
     </hal>
+    <hal format="aidl">
+        <name>android.hardware.gatekeeper</name>
+        <version>1</version>
+        <interface>
+            <name>IGatekeeper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
     <!-- secure element -->
     <hal format="aidl">
        <name>android.hardware.secure_element</name>
        <version>1</version>
        <fqname>ISecureElement/eSE1</fqname>
     </hal>
-    <!-- SPU service-->
-    <hal format="aidl" optional="true">
-        <name>vendor.qti.hardware.spu</name>
-        <version>2</version>
-        <interface>
-            <name>ISPUManager</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl">
+    <!--hal format="aidl">
         <name>android.hardware.security.keymint</name>
         <version>4</version>
         <fqname>IKeyMintDevice/strongbox</fqname>
-    </hal>
-    <hal format="aidl">
+    </hal-->
+    <!--hal format="aidl">
         <name>android.hardware.security.keymint</name>
         <version>3</version>
         <fqname>IRemotelyProvisionedComponent/strongbox</fqname>
-    </hal>
-    <hal format="aidl">
+    </hal-->
+    <!--hal format="aidl">
         <name>android.hardware.weaver</name>
         <version>2</version>
         <interface>
             <name>IWeaver</name>
             <instance>default</instance>
         </interface>
-    </hal>
+    </hal-->
 </manifest>
