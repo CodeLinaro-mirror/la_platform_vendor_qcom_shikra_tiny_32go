@@ -7,6 +7,19 @@ BUILD_BROKEN_DUP_RULES := true
 
 RELAX_USES_LIBRARY_CHECK := true
 
+#IOT platform
+TARGET_QCOM_IOT := true
+
+#Enable low RAM optimizations
+TARGET_QCOM_IOT_LOW_RAM := true
+TARGET_HAS_QTI_OPTIMIZATIONS := true
+
+include device/qcom/iot-feature-config/iotfeatureconfig.mk
+
+ifeq ($(TARGET_QCOM_IOT_LOW_RAM), true)
+TARGET_TELEPHONY_DATA_ONLY := true
+endif
+
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
