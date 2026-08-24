@@ -34,6 +34,8 @@ SECTOOLS_SECURITY_PROFILE := $(QCPATH)/securemsm/security_profiles/shikra_securi
 
 USE_OPENGL_RENDERER := true
 
+MALLOC_LOW_MEMORY := true
+
 # TODO: Enable it back when we have a path forward
 # Disable generation of dtbo.img
 BOARD_KERNEL_SEPARATED_DTBO := false
