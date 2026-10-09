@@ -556,6 +556,11 @@ else
 PRODUCT_ENABLE_QESDK := true
 endif
 
+ifeq ($(TARGET_QCOM_IOT_LOW_RAM), true)
+PRODUCT_COPY_FILES += \
+    device/qcom/shikra_tiny_32go/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
+endif
+
 ################################################Start Go Config########################################
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
