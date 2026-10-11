@@ -181,6 +181,9 @@ endif
 ###########
 #QMAA flags ends
 
+# Lights Service Flag
+TARGET_QTI_LIGHTS_SERVICE_DISABLED := true
+
 #Suppot to compile recovery without msm headers
 TARGET_HAS_GENERIC_KERNEL_HEADERS := true
 
