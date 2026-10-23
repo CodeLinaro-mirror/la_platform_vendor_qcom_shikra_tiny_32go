@@ -242,15 +242,16 @@ SOONG_CONFIG_perf_ioctl := true
 #-----------------------------------------------------------------
 # wlan specific
 #-----------------------------------------------------------------
+
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
 ifeq ($(TARGET_USES_QMAA), true)
 ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
 include device/qcom/wlan/default/BoardConfigWlan.mk
 else
-include device/qcom/wlan/shikra_64/BoardConfigWlan.mk
+include device/qcom/wlan/shikra_tiny_32go/BoardConfigWlan.mk
 endif
 else
-include device/qcom/wlan/shikra_64/BoardConfigWlan.mk
+include device/qcom/wlan/shikra_tiny_32go/BoardConfigWlan.mk
 endif
 endif
 
