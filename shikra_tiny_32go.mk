@@ -516,7 +516,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
 # Dumpstate Feature Flag
-PRODUCT_ENABLE_DUMPSTATE_SUPPORT := true
+PRODUCT_ENABLE_DUMPSTATE_SUPPORT := false
 
 #Enable full treble flag
 PRODUCT_FULL_TREBLE_OVERRIDE := true
@@ -554,6 +554,11 @@ PRODUCT_ENABLE_QESDK := true
 endif
 else
 PRODUCT_ENABLE_QESDK := true
+endif
+
+ifeq ($(TARGET_QCOM_IOT_LOW_RAM), true)
+PRODUCT_COPY_FILES += \
+    device/qcom/shikra_tiny_32go/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
 endif
 
 ################################################Start Go Config########################################
