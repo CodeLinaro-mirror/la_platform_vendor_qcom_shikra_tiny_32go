@@ -227,6 +227,10 @@ USE_SENSOR_MULTI_HAL := true
 #flag for qspm compilation
 TARGET_USES_QSPM := true
 
+# adreno-product.mk sets TARGET_USES_VULKAN := true because "shikra" is in
+# SKIAVK_HWUI_RENDERER_TARGETS_LIST. Force HWUI back to the GL backend for this 1GB target.
+TARGET_USES_VULKAN := false
+
 #namespace definition for librecovery_updater
 #differentiate legacy 'sg' or 'bsg' framework
 SOONG_CONFIG_NAMESPACES += ufsbsg
