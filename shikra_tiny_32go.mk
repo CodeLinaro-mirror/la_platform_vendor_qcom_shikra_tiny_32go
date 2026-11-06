@@ -20,6 +20,9 @@ ifeq ($(TARGET_QCOM_IOT_LOW_RAM), true)
 TARGET_TELEPHONY_DATA_ONLY := true
 endif
 
+# Vibrator Service flag
+TARGET_DISABLE_VIBRATOR := true
+
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
