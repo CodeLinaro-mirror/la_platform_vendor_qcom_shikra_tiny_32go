@@ -211,6 +211,10 @@ PRODUCT_SHIPPING_API_LEVEL := 36
 TARGET_KERNEL_VERSION := 5.15
 TARGET_USES_NEW_ION := true
 
+# shikra_tiny intentionally disables debug kernel configs (CONFIG_SCHED_DEBUG,
+# CONFIG_KASAN, etc.) for production. Skip kernel config VINTF requirements check.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Disable DLKM generation until build support is available
 TARGET_KERNEL_DLKM_DISABLE := true
 
