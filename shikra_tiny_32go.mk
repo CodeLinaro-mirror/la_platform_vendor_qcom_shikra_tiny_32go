@@ -1,4 +1,5 @@
 TARGET_BOARD_PLATFORM := shikra
+TARGET_KERNEL_DDK_TARGET := shikra_tiny
 TARGET_BOARD_SUFFIX := _tiny_32go
 TARGET_BOARD_FAMILY := f-shikra
 TARGET_BOOTLOADER_BOARD_NAME := shikra
@@ -210,6 +211,10 @@ PRODUCT_SHIPPING_API_LEVEL := 36
 TARGET_KERNEL_VERSION := 5.15
 TARGET_USES_NEW_ION := true
 
+# shikra_tiny intentionally disables debug kernel configs (CONFIG_SCHED_DEBUG,
+# CONFIG_KASAN, etc.) for production. Skip kernel config VINTF requirements check.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Disable DLKM generation until build support is available
 TARGET_KERNEL_DLKM_DISABLE := true
 
@@ -311,11 +316,20 @@ PRODUCT_VENDOR_PROPERTIES += ro.zygote=zygote32
 #Product property overrides to configure the Dalvik heap
 PRODUCT_PROPERTY_OVERRIDES  += \
     dalvik.vm.heapstartsize=8m \
+    dalvik.vm.heapminfree=512k
+ifeq ($(TARGET_HAS_QTI_OPTIMIZATIONS), true)
+PRODUCT_PROPERTY_OVERRIDES  += \
+    dalvik.vm.heapsize=128m \
+    dalvik.vm.heapgrowthlimit=64m \
+    dalvik.vm.heaptargetutilization=0.85 \
+    dalvik.vm.heapmaxfree=4m
+else
+PRODUCT_PROPERTY_OVERRIDES  += \
     dalvik.vm.heapsize=256m \
     dalvik.vm.heapgrowthlimit=128m \
     dalvik.vm.heaptargetutilization=0.75 \
-    dalvik.vm.heapminfree=512k \
     dalvik.vm.heapmaxfree=8m
+endif #TARGET_HAS_QTI_OPTIMIZATIONS
 
 ###########
 # Target naming
@@ -517,9 +531,18 @@ KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTAL
 
 USE_LIB_PROCESS_GROUP := true
 
+ifneq ($(TARGET_HAS_QTI_OPTIMIZATIONS), true)
 # MIDI feature
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
+endif #TARGET_HAS_QTI_OPTIMIZATIONS
+
+ifeq ($(TARGET_HAS_QTI_OPTIMIZATIONS), true)
+PRODUCT_LOCALES := en_US zh_CN
+#target specific runtime prop for memory optimization
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.memopt.enable=1
+endif #TARGET_HAS_QTI_OPTIMIZATIONS
 
 # Dumpstate Feature Flag
 PRODUCT_ENABLE_DUMPSTATE_SUPPORT := false
