@@ -81,8 +81,8 @@ VENDOR_KERNEL_WHITELIST = {}
 VENDOR_FOREACH_WHITELIST = {
     "device/qcom/common/utils.mk",
     "device/qcom/shikra_tiny_32go/shikra_tiny_32go.mk",
-    "device/qcom/wlan/shikra_64/BoardConfigWlan.mk",
-    "device/qcom/wlan/shikra_64/wlan.mk",
+    "device/qcom/wlan/shikra_tiny_32go/BoardConfigWlan.mk",
+    "device/qcom/wlan/shikra_tiny_32go/wlan.mk",
     "vendor/qcom/opensource/audio-hal/primary-hal/configs/shikra/shikra.mk",
     "vendor/qcom/proprietary/android-perf-noship/profiles.mk",
     "vendor/qcom/proprietary/android-perf/profiles.mk",
